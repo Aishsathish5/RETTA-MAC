@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AHS Marketing &amp; Advertising Club</title>
+<meta name="description" content="Alpharetta High School Marketing and Advertising Club">
+<style>
+:root{--bg:#080808;--text:#eef1ff;--dim:#b9b3b4;--a:#e10f21;--b:#ff4350;--line:rgba(255,255,255,.11);--card:rgba(255,255,255,.045)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}
+canvas{position:fixed;inset:0;z-index:-1}
+nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:14px 6vw;background:rgba(8,8,8,.8);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav a{color:var(--dim);text-decoration:none;margin-right:18px;font-size:14px}
+nav a:hover,nav a:focus-visible{color:var(--b)}
+nav b{letter-spacing:.2em}
+section{max-width:1100px;margin:auto;padding:90px 20px}
+.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+h1{font-size:clamp(2.6rem,8vw,6rem);line-height:1.02;letter-spacing:-.03em}
+.grad{background:linear-gradient(90deg,var(--a),#ff8a90,var(--a));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200%}}
+h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:28px;letter-spacing:-.02em}
+p{color:var(--dim)}
+.hero p{max-width:620px;margin:24px auto;font-size:1.1rem}
+.btn{display:inline-block;padding:13px 26px;margin:6px;border-radius:40px;border:1px solid var(--line);color:var(--text);text-decoration:none;transition:.25s}
+.btn.main{background:linear-gradient(90deg,var(--a),#8f0712);border:0}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(225,15,33,.45)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;transition:transform .15s,border-color .3s;color:var(--text);text-decoration:none;display:block}
+.card:hover,.card:focus-visible{border-color:var(--b)}
+.card h3{margin-bottom:8px}
+.tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--b)}
+.avatar{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-weight:700;background:linear-gradient(135deg,var(--a),var(--b));margin-bottom:16px;object-fit:cover}
+.tabs button{font:inherit;cursor:pointer;background:none;color:var(--text);border:1px solid var(--line);border-radius:30px;padding:10px 20px;margin:0 8px 10px 0}
+.tabs button[aria-pressed=true]{background:var(--a);border-color:var(--a)}
+#panel{margin-top:14px;min-height:130px}
+.reveal{opacity:0;transform:translateY(30px);transition:.7s}
+.reveal.in{opacity:1;transform:none}
+footer{text-align:center;padding:30px;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.grad{animation:none}html{scroll-behavior:auto}}
+
+.logo{width:min(260px,62vw);border-radius:24px;margin-bottom:26px;box-shadow:0 0 70px rgba(225,15,33,.5)}
+.mini{width:36px;height:36px;border-radius:8px;object-fit:cover;vertical-align:middle;margin-right:10px}
+.ticker{overflow:hidden;background:var(--a);white-space:nowrap;font-weight:800;text-transform:uppercase;letter-spacing:.15em;padding:12px 0}
+.ticker span{display:inline-block;animation:run 24s linear infinite}
+@keyframes run{to{transform:translateX(-50%)}}
+.photo{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:14px;margin-bottom:16px}
+.reel{padding:0;overflow:hidden;cursor:pointer;font:inherit;text-align:left}
+.reel video{width:100%;aspect-ratio:16/10;object-fit:cover;background:#1a0305;display:block;pointer-events:none}
+.reel div{padding:18px}
+dialog{margin:auto;width:min(960px,94vw);max-height:94vh;background:#0d0d0d;color:var(--text);border:1px solid var(--a);border-radius:20px;padding:22px}
+dialog::backdrop{background:rgba(0,0,0,.92)}
+dialog video{width:100%;max-height:60vh;background:#000;border-radius:12px;margin:14px 0}
+dialog .btn,form button{background:none;font:inherit;cursor:pointer}
+form{display:grid;gap:12px;max-width:620px;margin-top:24px}
+input,select,textarea{font:inherit;width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:#141414;color:var(--text)}
+form button.main{background:var(--a)}
+@media (prefers-reduced-motion:reduce){.ticker span{animation:none}}
+#pframe{display:block;width:min(420px,100%);height:62vh;margin:14px auto;border:0;border-radius:12px;background:#fff}
+#pframe[hidden]{display:none}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<nav><b><img class="mini" src="https://static.wixstatic.com/media/ef2935_b05f3258e3734d43b93e7a6f43d4798b~mv2.jpg/v1/fill/w_945,h_877,al_c,q_85,enc_auto/ef2935_d5ce4ab8814b48ab859d8d25d8c84291~mv2.jpg" alt="">AHS MAC</b><div><a href="#about">About</a><a href="#work">Work</a><a href="#offer">Opportunities</a><a href="#team">Team</a><a href="#join">For clubs</a><a href="#contact">Contact</a></div></nav>
+
+<section class="hero">
+  <img class="logo" src="https://static.wixstatic.com/media/ef2935_b05f3258e3734d43b93e7a6f43d4798b~mv2.jpg/v1/fill/w_945,h_877,al_c,q_85,enc_auto/ef2935_d5ce4ab8814b48ab859d8d25d8c84291~mv2.jpg" alt="AHS Marketing and Advertising Club logo">
+  <span class="tag">Alpharetta High School</span>
+  <h1>Marketing &amp;<br><span class="grad">Advertising Club</span></h1>
+  <p>We bridge creativity and strategy through real marketing projects and professional mentorship.</p>
+  <div><a class="btn main" href="#work">See our work</a><a class="btn" href="#contact">Get in touch</a></div>
+</section>
+
+<div class="ticker" aria-hidden="true"><span>Campaigns ★ Competitions ★ Internship matchups ★ Scholarships ★ Video ★ Campaigns ★ Competitions ★ Internship matchups ★ Scholarships ★ Video ★ Campaigns ★ Competitions ★ Internship matchups ★ Scholarships ★ Video ★ Campaigns ★ Competitions ★ Internship matchups ★ Scholarships ★ Video ★ </span></div>
+<section id="about" class="reveal">
+  <h2>What we do</h2>
+  <div class="grid">
+    <div class="card"><h3>Create</h3><p>Design advertisements and content for real school events.</p></div>
+    <div class="card"><h3>Strategize</h3><p>Plan campaigns that reach students and get them to show up.</p></div>
+    <div class="card"><h3>Lead</h3><p>Grow as future digital leaders and brand strategists.</p></div>
+  </div>
+</section>
+
+<section id="work" class="reveal">
+  <h2>Our work</h2>
+  <p>Tap a project to watch.</p><br>
+  <div class="grid" id="reels"></div>
+</section>
+
+<section id="offer" class="reveal">
+  <h2>Beyond campaigns</h2>
+  <div class="grid">
+    <div class="card"><span class="tag">Compete</span><h3>Competitions</h3><p>Put your marketing ideas to the test.</p></div>
+    <div class="card"><span class="tag">Experience</span><h3>Internship matchups</h3><p>We help connect members with internship opportunities.</p></div>
+    <div class="card"><span class="tag">Fund your future</span><h3>Scholarships</h3><p>We share and promote scholarships students can apply for.</p></div>
+    <div class="card"><span class="tag">For clubs</span><h3>Promotion support</h3><p>Advertising and marketing help for your event or initiative.</p></div>
+  </div>
+</section>
+
+<dialog id="player" aria-labelledby="ptitle">
+  <span class="tag" id="pgroup"></span><h3 id="ptitle"></h3>
+  <video id="pvideo" controls playsinline></video>
+  <iframe id="pframe" title="Instagram video" allow="autoplay; encrypted-media; fullscreen" hidden></iframe>
+  <p id="ptext"></p>
+  <a class="btn main" id="plink" target="_blank" rel="noopener" hidden>Watch on Instagram</a>
+  <button class="btn" id="prev">&larr; Previous</button><button class="btn" id="next">Next &rarr;</button><button class="btn" id="close">Close</button>
+</dialog>
+
+<section id="team" class="reveal">
+  <h2>Leadership team</h2>
+  <div class="grid" id="people"></div>
+</section>
+
+<section id="join" class="reveal">
+  <h2>Need marketing? <span class="grad">We've got you.</span></h2>
+  <p>Clubs: tell us about your event or initiative.</p>
+  <form id="req">
+    <label>Club name<input name="Club" required></label>
+    <label>Your name<input name="Contact" required></label>
+    <label>Your email<input type="email" name="Email" required></label>
+    <label>What do you need?<select name="Need"><option>Posters or graphics</option><option>Promo video</option><option>Social media promotion</option><option>Full campaign</option></select></label>
+    <label>Event date<input type="date" name="Date"></label>
+    <label>Tell us about it<textarea name="Details" rows="4" required></textarea></label>
+    <button class="btn main">Create email request</button>
+    <p id="status" role="status">This opens a ready-made email. Press send in your email app to submit it.</p>
+  </form>
+</section>
+
+<section id="contact" class="reveal">
+  <h2>Let's work together</h2>
+  <p>Questions, partnership ideas or want to collaborate? We'd love to hear from you.</p><br>
+  <a class="btn main" href="mailto:ahsmarketingandads@gmail.com">ahsmarketingandads@gmail.com</a>
+  <span id="social"></span>
+</section>
+
+<footer>&copy; 2026 Alpharetta Marketing and Advertising Club</footer>
+
+<script>
+// Edit the team here. To add a photo, upload it next to this file and put its name in "photo".
+const team=[
+ {name:"Aishwarya",role:"Co-founder / President",bio:"Co-leads the club as its strategist, planning and coordinating projects while advising and mentoring members on campaigns.",photo:"https://static.wixstatic.com/media/ef2935_08cb1a441b5248fcb04992f4bed59040~mv2.jpeg/v1/fill/w_734,h_1006,al_c,q_85,enc_auto/IMG_6294.jpeg"},
+ {name:"Hania",role:"Co-founder / President",bio:"Co-leads the club as its film lead, directing video production and editing while training and mentoring members on filming.",photo:"https://static.wixstatic.com/media/ef2935_ceddc161c3b14621b27ad1dbf8d9e7a9~mv2.jpeg/v1/fill/w_821,h_921,al_c,q_85,enc_auto/IMG_6295.jpeg"},
+ {name:"Angelina",role:"Vice President",bio:"Supports club operations and coordinates outreach to enhance partnerships.",photo:"https://static.wixstatic.com/media/ef2935_e0972d10af5b44cf81a2cae024755959~mv2.jpeg/v1/fill/w_898,h_961,al_c,q_85,enc_auto/IMG_6296.jpeg"},
+ {name:"Sujay",role:"Marketing & Outreach",bio:"Manages recruitment and organizes events that foster collaboration.",photo:"https://static.wixstatic.com/media/ef2935_d82023caf06a4be8b732efb6808a7876~mv2.jpeg/v1/fill/w_608,h_640,al_c,q_85,enc_auto/IMG_6293.jpeg"},
+ {name:"Gracie",role:"Social Media Chair",bio:"Manages online platforms and creates content that builds community.",photo:"https://static.wixstatic.com/media/ef2935_f1cc24dae9c04fc5ac07d9ba01c09170~mv2.jpeg/v1/fill/w_655,h_753,al_c,q_85,enc_auto/IMG_6292.jpeg"},
+ {name:"Aleena",role:"Freshman Representative",bio:"Represents first-year students and helps with onboarding and outreach.",photo:"https://static.wixstatic.com/media/ef2935_5e8fbf89fc6747fe85022d1389d9b686~mv2.jpeg/v1/fill/w_862,h_999,al_c,q_85,enc_auto/IMG_6297.jpeg"},
+ {name:"Mariana",role:"Secretary",bio:"Keeps the club organized, takes meeting notes and keeps members updated.",photo:"https://static.wixstatic.com/media/ef2935_09c89cf45837471cbbadd98ad70323ae~mv2.jpg/v1/fill/w_980,h_1010,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/IMG_6912.jpg"}
+];
+document.getElementById('people').innerHTML=team.map(p=>`<div class="card">${p.photo?`<img class="photo" loading="lazy" src="${p.photo}" alt="${p.name}">`:`<div class="avatar">${p.name[0]}</div>`}<span class="tag">${p.role}</span><h3>${p.name}</h3><p>${p.bio}</p></div>`).join('');
+
+// PASTE YOUR LINKS HERE (between the quotes)
+const INSTAGRAM="https://www.instagram.com/ahsmarketingandads/", GROUPME="https://groupme.com/join_group/109847823/OrwUxBSA";
+// To add a video, put its link in "src".
+const V=i=>`https://video.wixstatic.com/video/ef2935_${i}/480p/mp4/file.mp4`;
+const work=[
+ {id:"outsiders",group:"MAC x Theatre",title:"The Outsiders",text:"Advertisements that encouraged students to attend the AHS production.",src:V("4abd6479e3634ed9b8e5cbc0bb60838e"),reel:"Dez9ts7pQvk",link:"https://www.instagram.com/reel/Dez9ts7pQvk/"},
+ {id:"awareness",group:"MAC x StuCo",title:"Suicide Prevention Awareness",text:"A campaign video for Suicide Prevention Awareness Month.",src:V("eaf779a7cdcb40bfbad10ec028321248"),reel:"DdmQLRkqrXk",link:"https://www.instagram.com/reel/DdmQLRkqrXk/"},
+ {id:"peprally",group:"MAC x StuCo",title:"Pep Rally Promotions",text:"Rio theme reveal. New pep rally promo coming soon!",src:"",reel:"Dd4QwFYqlYu",link:"https://www.instagram.com/reel/Dd4QwFYqlYu/",soon:"New promo coming soon"},
+ {id:"recaps",group:"MAC x StuCo",title:"Recaps",text:"Pep rally recaps.",src:V("4298686199f34242841e35c223c0e802"),reel:"DeSiQ1CKNaX",link:"https://www.instagram.com/reel/DeSiQ1CKNaX/"},
+ {id:"hoco",group:"MAC x StuCo",title:"HOCO Promo",text:"Filming help for a Met Gala-themed Homecoming video.",src:V("ccf4fb4181ff41b682b126fd28f40c48"),reel:"Ddcafakq4KW",link:"https://www.instagram.com/reel/Ddcafakq4KW/"},
+ {id:"band",group:"MAC x Band",title:"Band collaboration",text:"Our video with the AHS Band.",src:"",reel:"DfNu0mCiRHx",kind:"p",link:"https://www.instagram.com/p/DfNu0mCiRHx/"}
+];
+const $=i=>document.getElementById(i);
+$('reels').innerHTML=work.map(w=>`<button class="card reel" data-id="${w.id}">${w.src?`<video src="${w.src}#t=1" preload="metadata" muted playsinline></video>`:''}<div><span class="tag">${w.group}</span><h3>${w.title}</h3><p>${w.src?'&#9654; Watch':w.reel?'&#9654; Watch':w.link?'&#9654; Watch on Instagram':'Coming soon'}${w.soon?' &middot; '+w.soon:''}</p></div></button>`).join('');
+let cur=0;
+function open_(i){cur=(i+work.length)%work.length;const w=work[cur],v=$('pvideo');
+ $('pgroup').textContent=w.group;$('ptitle').textContent=w.title;$('ptext').textContent=w.text;const f=$('pframe');f.hidden=!w.reel;f.src=w.reel?`https://www.instagram.com/${w.kind||'reel'}/${w.reel}/embed`:'about:blank';$('plink').hidden=!w.link;if(w.link)$('plink').href=w.link;
+ v.hidden=!w.src;v.onerror=()=>v.hidden=true;if(w.src)v.src=w.src;else v.removeAttribute('src');
+ if(!$('player').open)$('player').showModal();history.replaceState(null,'','#watch-'+w.id)}
+document.querySelectorAll('.reel').forEach((c,i)=>c.onclick=()=>open_(i));
+$('prev').onclick=()=>open_(cur-1);$('next').onclick=()=>open_(cur+1);$('close').onclick=()=>$('player').close();
+$('player').onclose=()=>{$('pframe').src='about:blank';$('pvideo').pause();history.replaceState(null,'','#work')};
+const start=work.findIndex(w=>location.hash==='#watch-'+w.id);if(start>-1)open_(start);
+$('social').innerHTML=[["Instagram",INSTAGRAM],["Join our GroupMe",GROUPME]].filter(x=>x[1]).map(x=>`<a class="btn" target="_blank" rel="noopener" href="${x[1]}">${x[0]}</a>`).join('');
+$('req').onsubmit=e=>{e.preventDefault();const d=[...new FormData(e.target)];
+ location.href='mailto:ahsmarketingandads@gmail.com?subject='+encodeURIComponent('Marketing request: '+d[0][1])+'&body='+encodeURIComponent(d.map(x=>x[0]+': '+x[1]).join('\n'));
+ $('status').textContent="Now press send in your email app. If nothing opened, email ahsmarketingandads@gmail.com."};
+
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.05});
+document.querySelectorAll('.reveal').forEach(s=>io.observe(s));
+
+if(!still)document.querySelectorAll('.card').forEach(c=>{
+ c.onpointermove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateX(${-y*7}deg) rotateY(${x*7}deg)`};
+ c.onpointerleave=()=>c.style.transform='';
+});
+
+const cv=document.getElementById('bg'),g=cv.getContext('2d');let dots=[],m={x:-999,y:-999};
+function size(){cv.width=innerWidth;cv.height=innerHeight;dots=Array.from({length:Math.min(110,innerWidth/11|0)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}));if(still)draw()}
+function draw(){g.clearRect(0,0,cv.width,cv.height);
+ dots.forEach((d,i)=>{if(!still){d.x=(d.x+d.vx+cv.width)%cv.width;d.y=(d.y+d.vy+cv.height)%cv.height}
+  g.fillStyle='rgba(255,110,110,.7)';g.fillRect(d.x,d.y,2,2);
+  [...dots.slice(i+1),m].forEach(o=>{const k=Math.hypot(d.x-o.x,d.y-o.y);if(k<120){g.strokeStyle=`rgba(225,15,33,${(1-k/120)*.35})`;g.beginPath();g.moveTo(d.x,d.y);g.lineTo(o.x,o.y);g.stroke()}})});
+ if(!still)requestAnimationFrame(draw)}
+addEventListener('pointermove',e=>m={x:e.clientX,y:e.clientY});
+addEventListener('resize',size);size();if(!still)draw();
+</script>
+</body>
+</html>
